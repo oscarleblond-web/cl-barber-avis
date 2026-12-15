@@ -1,0 +1,153 @@
+/* ===== Polices (hébergées dans notre dossier, pas chez Google : RGPD + vitesse) ===== */
+@font-face {
+  font-family: "Great Vibes";
+  src: url("fonts/great-vibes.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;   /* police "variable" : un seul fichier pour toutes les graisses */
+  font-display: swap;
+}
+
+/* ===== Couleurs du salon (à changer ici une seule fois) ===== */
+:root {
+  --fond: #0a0a0b;
+  --dore: #e3c078;
+  --dore-fonce: #b8913f;
+  --brun-dore: #3a2b0e;
+  --texte: #f3efe6;
+  --trait: rgba(227, 192, 120, .14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texte);
+  text-align: center;
+  background-color: var(--fond);
+  /* plusieurs halos superposés pour donner de la profondeur */
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% -5%, rgba(227, 192, 120, .14), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 60%, rgba(40, 40, 44, .55), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 85%, rgba(32, 30, 28, .6), transparent 70%);
+  background-attachment: fixed;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;      /* pensé téléphone : reste étroit même sur ordi */
+  margin: 0 auto;
+  padding: 32px 20px 24px;
+}
+
+/* ----- En-tête ----- */
+.logo { display: block; margin: 0 auto 10px; }
+
+h1 {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 12vw, 3.4rem);  /* grand, mais s'adapte à l'écran */
+  line-height: 1.15;
+  white-space: nowrap;                     /* toujours sur une seule ligne */
+  color: var(--dore);
+  text-shadow: 0 2px 18px rgba(227, 192, 120, .25);
+}
+
+.merci {
+  margin: 14px 0 22px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.merci span { font-size: 1.35rem; font-weight: 700; }
+
+/* ----- LE gros bouton ----- */
+.bouton {
+  display: block;
+  padding: 14px 20px 18px;
+  border-radius: 14px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #120d03;
+  background: linear-gradient(135deg, #f0d79c, var(--dore) 45%, var(--dore-fonce));
+  box-shadow: 0 6px 22px rgba(227, 192, 120, .3), inset 0 1px 0 rgba(255, 255, 255, .45);
+  transition: transform .15s;
+}
+.bouton:active { transform: scale(.97); }
+
+.etoiles {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 6px;
+  color: var(--brun-dore);   /* les étoiles prennent cette couleur (currentColor) */
+}
+.etoile { width: 16px; height: 16px; }
+
+.aide {
+  margin-top: 12px;
+  font-size: .9rem;
+  font-style: italic;
+  letter-spacing: .03em;
+  color: var(--dore);
+  opacity: .85;
+}
+
+/* ----- Bande de 3 cartes photo qui défile à l'horizontale ----- */
+.galerie {
+  margin-top: 34px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;                /* défilement horizontal */
+  scroll-snap-type: x mandatory;   /* chaque carte se cale bien au centre */
+  scrollbar-width: none;           /* cache la barre de défilement */
+  padding: 6px 4px 18px;           /* place pour l'ombre et l'inclinaison */
+  perspective: 800px;              /* nécessaire pour l'effet 3D */
+}
+.galerie::-webkit-scrollbar { display: none; }
+
+.carte {
+  position: relative;
+  flex: 0 0 62%;                   /* on voit 1 carte et demie : invite à glisser */
+  padding: 6px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #1f1c16, #131315);
+  border: 1px solid rgba(227, 192, 120, .22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .4);
+  transform: rotateY(-6deg);       /* légère inclinaison 3D */
+  scroll-snap-align: center;
+  overflow: hidden;
+}
+/* reflet lumineux en diagonale */
+.carte::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, .10) 0%, transparent 35%);
+  pointer-events: none;
+}
+.carte img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* ----- Pied de page ----- */
+footer {
+  padding: 20px;
+  font-size: .85rem;
+  color: var(--dore);
+  border-top: 1px solid var(--trait);
+}
+footer p + p { opacity: .75; margin-top: 4px; }
